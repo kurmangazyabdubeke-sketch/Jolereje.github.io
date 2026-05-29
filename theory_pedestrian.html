@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жаяу жүргінші ережелері - JolEreje</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .theory-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .theory-block {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .theory-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .theory-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .theory-text {
+            flex: 1;
+        }
+
+        .theory-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .theory-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .theory-visual {
+            flex: 1;
+            background: #f4f9fc;
+            border-radius: 20px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid white;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Scenario 1: Zebra Crossing */
+        .road {
+            width: 100%;
+            height: 120px;
+            background: #555;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zebra-crossing {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            transform: skewX(-20deg);
+        }
+
+        .stripe {
+            width: 30px;
+            height: 120px;
+            background: white;
+        }
+
+        .walker {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--dark);
+            bottom: 20px;
+            animation: walkAcross 4s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes walkAcross {
+            0% {
+                left: -10%;
+                transform: scaleX(1);
+            }
+
+            45% {
+                transform: scaleX(1) translateY(0);
+            }
+
+            50% {
+                transform: scaleX(1) translateY(-5px);
+            }
+
+            100% {
+                left: 110%;
+                transform: scaleX(1);
+            }
+        }
+
+        /* Scenario 3: Traffic Light */
+        .mini-light {
+            width: 40px;
+            padding: 10px;
+            background: #333;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: absolute;
+            right: 20%;
+            top: -50px;
+        }
+
+        .mini-bulb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .mini-bulb.g {
+            background: #06D6A0;
+            box-shadow: 0 0 10px #06D6A0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .dont-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--danger);
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Headphones Visual */
+        .walker-headphones {
+            font-size: 4rem;
+            color: #888;
+            position: relative;
+        }
+
+        .headphones-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--danger);
+            font-size: 5rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+
+            .theory-block,
+            .theory-block:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .theory-visual {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-decoration">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-icon">🚦</span>
+            <span class="logo-text">JolEreje</span>
+        </div>
+        <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Басты</a></li>
+            <li><a href="learning.html" class="active">Оқу</a></li>
+            <li><a href="videos.html">Бейне</a></li>
+            <li><a href="game.html">Ойындар</a></li>
+        </ul>
+        <div class="nav-extras">
+            <button id="theme-toggle" class="btn-icon"><i class="fa-solid fa-moon"></i></button>
+            <a href="game.html" class="btn-play">Ойнау <i class="fa-solid fa-gamepad"></i></a>
+        </div>
+    </nav>
+
+    <div class="section">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <a href="learning.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Артқа қайту</a>
+            <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                <h2>Жаяу жүргінші ережелері</h2>
+                <p>Көшеде қалай дұрыс жүру керек?</p>
+            </div>
+        </div>
+
+        <div class="theory-content">
+
+            <!-- Block 1: Zebra Crossing -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>1. Тек "Зебрамен" өт!</h3>
+                    <p>Жолдан өту үшін әрдайым арнайы белгіленген <strong>жаяу жүргіншілер өткелін (зебра)</strong>
+                        қолдан. Жолдан өтпес бұрын солға, сосын оңға қарап, көліктердің тоқтағанына көз жеткіз.</p>
+                </div>
+                <div class="theory-visual">
+                    <div class="road">
+                        <div class="zebra-crossing">
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                        </div>
+                        <div class="mini-light">
+                            <div class="mini-bulb"></div>
+                            <div class="mini-bulb g"></div>
+                        </div>
+                        <i class="fa-solid fa-person-walking walker"
+                            style="color: white; text-shadow: 0 0 5px black;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 2: No Headphones -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>2. Құлаққапты шеш!</h3>
+                    <p>Көшеде жүргенде немесе жолдан өткенде ешқашан <strong>құлаққап (наушник)</strong> киме және
+                        телефонға қарама.</p>
+                </div>
+                <div class="theory-visual">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                        <div class="walker-headphones">
+                            <i class="fa-solid fa-user-headset"></i>
+                            <div class="headphones-overlay"><i class="fa-solid fa-ban"></i></div>
+                        </div>
+                        <p style="font-weight: bold; color: var(--danger);">Мұлай істеуге болмайды!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 3: Playing on the road -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>3. Жолда ойнама!</h3>
+                    <p>Көлік жүретін жол — ойын алаңы емес. Доп қуып немесе жүгіріп жолға шығуға қатаң тыйым салынады.
+                    </p>
+                </div>
+                <div class="theory-visual">
+                    <div class="road" style="background: #555; height: 100%;">
+                        <div style="position: absolute; width: 100%; height: 2px; background: orange; top: 10%;"></div>
+                        <div style="position: absolute; width: 100%; height: 2px; background: orange; bottom: 10%;">
+                        </div>
+                        <div style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%);">
+                            <i class="fa-solid fa-car-side" style="font-size: 3rem; color: #EF476F;"></i>
+                        </div>
+                        <div
+                            style="position: absolute; right: 50px; top: 50%; transform: translateY(-50%); text-align: center;">
+                            <i class="fa-solid fa-child-reaching" style="font-size: 2.5rem; color: #FFD166;"></i>
+                            <i class="fa-solid fa-futbol" style="font-size: 1.5rem; color: white;"></i>
+                            <div class="dont-icon" style="top: -40px; right: -40px;"><i class="fa-solid fa-xmark"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 4: Reflective Gear -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>4. Түнде көрінетін бол!</h3>
+                    <p>Қараңғыда жүргізушілер сені көрмеуі мүмкін. Киіміңде немесе сөмкеңде жарық қайтарғыш элементтер
+                        болсын.</p>
+                </div>
+                <div class="theory-visual" style="background: #2B2D42;">
+                    <div
+                        style="position: relative; width: 100px; height: 150px; display: flex; justify-content: center; align-items: center;">
+                        <i class="fa-solid fa-person" style="font-size: 8rem; color: #444;"></i>
+                        <div
+                            style="position: absolute; top: 60px; width: 20px; height: 20px; background: #FFF; border-radius: 50%; box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.8); animation: glow 1.5s infinite alternate;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 5: Bus Safety -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>5. Автобустан түскенде абай бол!</h3>
+                    <p>Автобустың алдынан жүгіріп өтпе. Ол кеткенше күт, содан кейін жол бос екеніне көз жеткізіп өт.
+                    </p>
+                </div>
+                <div class="theory-visual">
+                    <i class="fa-solid fa-bus" style="font-size: 5rem; color: #4FACFE;"></i>
+                </div>
+            </div>
+
+            <!-- Block 6: Traffic Lights -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>6. Бағдаршам тілі</h3>
+                    <p><span style="color: #EF476F; font-weight: bold;">Қызыл:</span> Тоқта! Жолға шығуға болмайды.</p>
+                    <p><span style="color: #FFD166; font-weight: bold;">Сары:</span> Дайындал. Назар аудар.</p>
+                    <p><span style="color: #06D6A0; font-weight: bold;">Жасыл:</span> Жол ашық. Бірақ жан-жаққа қарап
+                        өт!</p>
+                </div>
+                <div class="theory-visual">
+                    <div
+                        style="background: #333; padding: 20px; border-radius: 20px; display: flex; flex-direction: column; gap: 15px;">
+                        <div
+                            style="width: 50px; height: 50px; background: #EF476F; border-radius: 50%; box-shadow: 0 0 20px #EF476F;">
+                        </div>
+                        <div style="width: 50px; height: 50px; background: #FFD166; border-radius: 50%; opacity: 0.3;">
+                        </div>
+                        <div style="width: 50px; height: 50px; background: #06D6A0; border-radius: 50%; opacity: 0.3;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 7: Walking against traffic -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>7. Тротуар жоқ болса ше?</h3>
+                    <p>Егер жаяу жүргіншілер жолы болмаса, жолдың <strong>шетімен (жиегімен)</strong> жүру керек.</p>
+                    <p>Бірақ басты ереже: <strong>Көлік қозғалысына қарсы</strong> жүру керек! Сонда сен келе жатқан
+                        көлікті көресің.</p>
+                </div>
+                <div class="theory-visual">
+                    <div class="road" style="height: 100%;">
+                        <div style="position: absolute; right: 20px; top: 10px; color: white; font-weight: bold;">Дұрыс
+                        </div>
+                        <i class="fa-solid fa-person-walking"
+                            style="position: absolute; right: 20px; top: 40px; color: white; font-size: 2rem; transform: scaleX(-1);"></i>
+                        <i class="fa-solid fa-car"
+                            style="position: absolute; right: 60px; top: 40px; color: #FFD166; font-size: 2rem;"></i>
+                        <div
+                            style="position: absolute; bottom: 10px; width: 100%; text-align: center; color: white; font-size: 0.8rem;">
+                            Көлікке қарама-қарсы жүр</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 8: Blind Spots / Parked Cars -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>8. Тоқтап тұрған көлік – қауіпті!</h3>
+                    <p>Тоқтап тұрған көліктің артынан немесе алдынан атып шығуға болмайды. Жолда келе жатқан басқа көлік
+                        сені көрмей қалуы мүмкін.</p>
+                </div>
+                <div class="theory-visual">
+                    <div
+                        style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-car-side" style="font-size: 8rem; color: #555;"></i>
+                        <i class="fa-solid fa-child"
+                            style="font-size: 3rem; color: #EF476F; position: absolute; bottom: 30px; right: 80px; z-index: -1;"></i>
+                        <div
+                            style="position: absolute; top: 30px; right: 30px; background: var(--danger); color: white; padding: 5px 10px; border-radius: 10px;">
+                            Көрінбейді!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 9: Weather -->
+            <div class="theory-block">
+                <div class="theory-text">
+                    <h3>9. Жаңбыр мен Көктайғақ</h3>
+                    <p>Жаңбыр жауғанда немесе жол мұз болғанда, көлік бірден тоқтай алмайды.</p>
+                    <p>Сондықтан жаңбырлы күні жолдан өткенде екі есе мұқият бол!</p>
+                </div>
+                <div class="theory-visual" style="background: #aabccd;">
+                    <i class="fa-solid fa-cloud-showers-heavy"
+                        style="font-size: 4rem; color: #4FACFE; position: absolute; top: 20px;"></i>
+                    <i class="fa-solid fa-car-side"
+                        style="font-size: 4rem; color: #333; position: absolute; bottom: 40px; left: 40px;"></i>
+                    <div
+                        style="position: absolute; bottom: 30px; left: 120px; width: 100px; height: 5px; background: white; opacity: 0.5; transform: rotate(-5deg);">
+                    </div>
+                    <div
+                        style="position: absolute; bottom: 30px; left: 150px; width: 80px; height: 5px; background: white; opacity: 0.3; transform: rotate(-5deg);">
+                    </div>
+                    <span
+                        style="position: absolute; bottom: 10px; width: 100%; text-align: center; color: white; font-weight: bold;">Тежеу
+                        жолы ұзарады!</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- More Learning Modules -->
+    <section class="modules-grid" style="padding-top: 50px;">
+        <div style="grid-column: 1 / -1; margin-bottom: 20px; text-align: center;">
+            <h2 style="font-size: 2rem; color: var(--dark); font-family: 'Nunito', sans-serif;">Басқа тақырыптар</h2>
+        </div>
+
+        <a href="theory_pedestrian.html" class="module-card">
+            <div class="module-icon"
+                style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); color: #2a5298;">
+                <i class="fa-solid fa-person-walking"></i>
+            </div>
+            <div class="module-info">
+                <h3>Жаяу жүргінші</h3>
+                <p>Көшеден қалай дұрыс өту керек? Бағдаршам түрлері және жол таңбалары туралы толық ақпарат.</p>
+                <span class="btn-arrow">Оқуды бастау <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <a href="theory_signs.html" class="module-card">
+            <div class="module-icon"
+                style="background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%); color: #ff9800;">
+                <i class="fa-solid fa-signs-post"></i>
+            </div>
+            <div class="module-info">
+                <h3>Жол белгілері</h3>
+                <p>Ескерту, тыйым салу және ақпараттық белгілерді ажыратып үйрен. Әр белгінің мағынасы.</p>
+                <span class="btn-arrow">Оқуды бастау <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <a href="theory_bike.html" class="module-card">
+            <div class="module-icon"
+                style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #e91e63;">
+                <i class="fa-solid fa-bicycle"></i>
+            </div>
+            <div class="module-info">
+                <h3>Велосипед & Самокат</h3>
+                <p>Велосипед пен самокатты қауіпсіз айдау ережелері. Қорғаныс құралдары және жас шектеулері.</p>
+                <span class="btn-arrow">Оқуды бастау <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+
+        <a href="theory_passenger.html" class="module-card">
+            <div class="module-icon"
+                style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); color: #009688;">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div class="module-info">
+                <h3>Жолаушы қауіпсіздігі</h3>
+                <p>Көлік ішіндегі тәртіп ережелері. Қауіпсіздік белдігін тағу және көліктен түсу мәдениеті.</p>
+                <span class="btn-arrow">Оқуды бастау <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </a>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
